@@ -1,4 +1,4 @@
-// Sort, filters and search live in localStorage; marks (star/hidden/…) live on the server via api.js.
+// Sort, filters, search and the pane split live in localStorage; marks (star/hidden/…) live on the server via api.js.
 
 import { FACETS } from "./query.js";
 
@@ -7,6 +7,7 @@ const KEY = "wwview:prefs";
 export const DEFAULT_PREFS = {
   sort: "apps-asc", filters: {}, q: "",
   onlyStar: false, showHidden: false, hideApplied: false, onlyNew: false,
+  listSize: {},  // {w?, h?}: px size of the list pane beside (w) / above (h) the detail; unset → CSS default
 };
 
 export function loadPrefs() {

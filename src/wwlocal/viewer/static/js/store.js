@@ -170,6 +170,12 @@ export function setFilterMany(key, values, on) {
   setPrefs({ filters: { ...state.prefs.filters, [key]: [...sel] } });
 }
 export const clearFilter = key => setPrefs({ filters: { ...state.prefs.filters, [key]: [] } });
+/** Pane split (Gutter.js): `w` beside the detail, `h` above it; null resets that axis to the CSS default. */
+export function setListSize(axis, px) {
+  const listSize = { ...state.prefs.listSize };
+  if (px == null) delete listSize[axis]; else listSize[axis] = Math.round(px);
+  setPrefs({ listSize });
+}
 export function reset() {
   setQuery("");
   setPrefs({ filters: {}, onlyStar: false, hideApplied: false, onlyNew: false });

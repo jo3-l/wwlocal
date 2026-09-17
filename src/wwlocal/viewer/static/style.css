@@ -20,7 +20,8 @@
   --bad: #b23a3a;
   --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --list-w: 400px;
+  --list-w: 400px;   /* list pane beside the detail; overridden per-user from prefs (Gutter.js) */
+  --list-h: 40vh;    /* list pane above the detail, under 900px */
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -120,8 +121,13 @@ kbd { font: 12px var(--sans); border: 1px solid var(--line-strong); border-botto
 .filters .reset { border: 0; background: none; color: var(--accent); font-size: 13px; padding: 5px 6px; }
 
 /* ---------- split ---------- */
-.split { display: grid; grid-template-columns: var(--list-w) 1fr; min-height: 0; }
-.list { overflow-y: auto; border-right: 1px solid var(--line); background: var(--surface); min-height: 0; }
+.split { display: grid; grid-template-columns: var(--list-w) auto minmax(0, 1fr); min-height: 0; }
+.list { overflow-y: auto; background: var(--surface); min-height: 0; }
+.gutter { width: 7px; margin: 0 -3px 0 -3px; cursor: col-resize; position: relative; z-index: 6; background: var(--line) content-box; padding: 0 3px; touch-action: none; }
+.gutter:hover, .gutter.drag, .gutter:focus-visible { background: var(--accent) content-box; outline: none; }
+body.resizing-w { cursor: col-resize; user-select: none; }
+body.resizing-h { cursor: row-resize; user-select: none; }
+body.resizing-w .list, body.resizing-w .detail, body.resizing-h .list, body.resizing-h .detail { pointer-events: none; }
 .list-head { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); padding: 7px 14px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; }
 .row {
   display: grid; grid-template-columns: 1fr auto; gap: 2px 12px;
@@ -290,8 +296,8 @@ kbd { font: 12px var(--sans); border: 1px solid var(--line-strong); border-botto
 
 @media (max-width: 900px) {
   #app { grid-template-rows: auto auto 1fr; }
-  .split { grid-template-columns: 1fr; grid-template-rows: 40vh 1fr; }
-  .list { border-right: 0; border-bottom: 1px solid var(--line); }
+  .split { grid-template-columns: 1fr; grid-template-rows: var(--list-h) auto minmax(0, 1fr); }
+  .gutter { width: auto; height: 7px; margin: -3px 0; padding: 3px 0; cursor: row-resize; }
   .detail .inner { padding: 18px 20px 60px; }
   .sec .txt { font-size: 14px; }
   .ratings .grid { grid-template-columns: 1fr; }
