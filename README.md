@@ -28,8 +28,6 @@ All code in this project was written by Fable 5.1 and the software is released i
 
    which opens WaterlooWorks in a web browser. Then, sign in with your Waterloo credentials. Once complete, your WaterlooWorks website cookies will be saved to `data/cookies.json`. (None of your login details are recorded.)
 
-   To audit this code, see [`./src/wwlocal/login.py`](./src/wwlocal/login.py).
-
 4. Pull jobs from WaterlooWorks using
 
    ```
@@ -37,8 +35,6 @@ All code in this project was written by Fable 5.1 and the software is released i
    ```
 
    The first run of this command will submit one request to WaterlooWorks per job posting under the Computer Science, Software Engineering, and Mathematics categories (effectively opening the details modal for each job one by one.) The resulting data will be stored in a local SQLite database `data/waterlooworks_job.db`. Subsequent syncs will operate in an incremental fashion and only request job details for new postings since the last run.
-
-   To audit this code, see [`./src/wwlocal/sync/__init__.py`](./src/wwlocal/sync/__init__.py) and [`./src/wwlocal/waterlooworks.py`](./src/wwlocal/waterlooworks.py).
 
 5. Serve and open the local job viewer on `localhost:8765` with
    ```
